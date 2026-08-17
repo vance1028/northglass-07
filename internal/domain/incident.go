@@ -77,7 +77,9 @@ func (i *Incident) IsOverdue(now time.Time) bool {
 	if i.Deadline == nil {
 		return false
 	}
-	return now.After(*i.Deadline)
+	// Overdue the instant the deadline is reached (now >= deadline), not only
+	// after the next clock tick advances past it (now > deadline).
+	return !now.Before(*i.Deadline)
 }
 
 // Acknowledge marks the incident as acknowledged by a reviewer.
